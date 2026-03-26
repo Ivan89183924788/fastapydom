@@ -1,10 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <title>
+        QWerrty
+    </title>
+    <meta charset="utf-8"/>
 </head>
 <body>
-$END$
+<div id="message"></div>
+<p>
+    Введите имя:<br/>
+    <input name="username" id="username"/>
+</p>
+<p>
+    Введите почту:<br/>
+    <input post="userpost" id="userpost"/>
+</p>
+<p>
+    Введите возраст:<br/>
+    <input age="userage" id="userage" type="number"/>
+</p>
+<button onclick="send()">Отправить</button>
+<script>
+    async function send(){
+    //получаем введеное в поле имя и возраст
+    const username=
+    document.getElementById("username").value;
+      const userpost=
+    document.getElementById("userpost").value;
+      const userage=
+    document.getElementById("userage").value;
+
+    //отправляем запрос
+    const response=await fetch("/hello",{
+    method:"POST",
+    headers:{"Accept":"application/json",
+    "Content-Type":"application/json"},
+    body:JSON.stringify(
+    {name:username,
+    post:userpost,
+    age:userage
+    })
+    });
+
+
+
+
+<!--    body:JSON.stringify({-->
+<!--    name:username,-->
+<!--    post:userpost,-->
+<!--    age:userage===" "? null:Number(userage)-->
+<!--    })-->
+<!--    });-->
+<!--      if (response.ok){-->
+<!--    const data=await response.json();-->
+<!--    document.getElementById("message").textContent=JSON.stringify(data.message);-->
+<!--    }-->
+
+
+    if (response.ok){
+    const data=await response.json();
+    document.getElementById("message").textContent=data.message;
+    }
+    else
+    console.log(response);
+    }
+</script>
+
 </body>
+
 </html>
